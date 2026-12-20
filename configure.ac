@@ -6,8 +6,8 @@ define(_CLIENT_VERSION_BUILD, 7)
 define(_CLIENT_VERSION_IS_RELEASE, true)
 define(_COPYRIGHT_YEAR, 2026)
 define(_COPYRIGHT_HOLDERS,[The %s developers])
-define(_COPYRIGHT_HOLDERS_SUBSTITUTION,[[Dash Core]])
-AC_INIT([Dash Core],m4_join([.], _CLIENT_VERSION_MAJOR, _CLIENT_VERSION_MINOR, _CLIENT_VERSION_BUILD),[https://github.com/dashpay/dash/issues],[dashcore],[https://dash.org/])
+define(_COPYRIGHT_HOLDERS_SUBSTITUTION,[[KotaX Core]])
+AC_INIT([KotaX Core],m4_join([.], _CLIENT_VERSION_MAJOR, _CLIENT_VERSION_MINOR, _CLIENT_VERSION_BUILD),[https://github.com/ukkeyHG/kotax-core/issues],[kotaxcore],[https://kotax.example/])
 AC_CONFIG_SRCDIR([src/validation.cpp])
 AC_CONFIG_HEADERS([src/config/bitcoin-config.h])
 AC_CONFIG_AUX_DIR([build-aux])
@@ -29,17 +29,17 @@ if test -n "$PKG_CONFIG_LIBDIR"; then
   PKG_CONFIG="env PKG_CONFIG_LIBDIR=$PKG_CONFIG_LIBDIR $PKG_CONFIG"
 fi
 
-BITCOIN_DAEMON_NAME=dashd
-BITCOIN_GUI_NAME=dash-qt
+BITCOIN_DAEMON_NAME=kotaxd
+BITCOIN_GUI_NAME=kotax-qt
 BITCOIN_TEST_NAME=test_dash
-BITCOIN_CLI_NAME=dash-cli
-BITCOIN_TX_NAME=dash-tx
-BITCOIN_UTIL_NAME=dash-util
-BITCOIN_CHAINSTATE_NAME=dash-chainstate
-BITCOIN_WALLET_TOOL_NAME=dash-wallet
+BITCOIN_CLI_NAME=kotax-cli
+BITCOIN_TX_NAME=kotax-tx
+BITCOIN_UTIL_NAME=kotax-util
+BITCOIN_CHAINSTATE_NAME=kotax-chainstate
+BITCOIN_WALLET_TOOL_NAME=kotax-wallet
 dnl Multi Process
-BITCOIN_MP_NODE_NAME=dash-node
-BITCOIN_MP_GUI_NAME=dash-gui
+BITCOIN_MP_NODE_NAME=kotax-node
+BITCOIN_MP_GUI_NAME=kotax-gui
 
 dnl Unless the user specified ARFLAGS, force it to be cr
 dnl This is also the default as-of libtool 2.4.7

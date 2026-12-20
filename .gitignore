@@ -15,6 +15,17 @@ src/dash-tx
 src/dash-util
 src/dash-chainstate
 src/dash-wallet
+src/kotaxd
+src/kotax-cli
+src/kotax-node
+src/kotax-tx
+src/kotax-util
+src/kotax-chainstate
+src/kotax-wallet
+src/qt/kotax-qt
+kotax-qt
+/build-win64/
+/build-linux64/
 src/test/fuzz/fuzz
 src/test/test_dash
 src/qt/test/test_dash-qt

@@ -7,15 +7,21 @@
 
 #include <hash.h>
 #include <hash_x11.h>
+#include <hash_yespower.h>
 #include <streams.h>
 #include <tinyformat.h>
 
 uint256 CBlockHeader::GetHash() const
 {
+    return SerializeHash(*this);
+}
+
+uint256 CBlockHeader::GetPoWHash() const
+{
     std::vector<unsigned char> vch(80);
     CVectorWriter ss(SER_GETHASH, PROTOCOL_VERSION, vch, 0);
     ss << *this;
-    return HashX11((const char *)vch.data(), (const char *)vch.data() + vch.size());
+    return HashYespower((const char *)vch.data(), vch.size());
 }
 
 std::string CBlock::ToString() const
