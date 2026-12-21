@@ -207,7 +207,30 @@ unsigned int GetNextWorkRequired(const CBlockIndex* pindexLast, const CBlockHead
         return KimotoGravityWell(pindexLast, params);
     }
 
-    return DarkGravityWave(pindexLast, params);
+    unsigned int nBits = DarkGravityWave(pindexLast, params);
+
+    // KotaX Core: Small-network hash-drop rescue.
+    // Normal blocks (< 30 min) use pure DGW v3. If >= 30 min elapses since the previous block,
+    // ease difficulty by 4x per 30-min step (4x at 30m, 16x at 60m, 64x at 90m, powLimit at 120m+).
+    const int64_t nRescueStep = params.nPowTargetSpacing * 10; // 30 minutes (1800s)
+    const int64_t nElapsed = pblock->GetBlockTime() - pindexLast->GetBlockTime();
+    if (nRescueStep > 0 && nElapsed >= nRescueStep) {
+        const int64_t nSteps = nElapsed / nRescueStep;
+        if (nSteps >= 4) {
+            return bnPowLimit.GetCompact();
+        }
+        arith_uint256 bnNew;
+        bnNew.SetCompact(nBits);
+        for (int64_t s = 0; s < nSteps; ++s) {
+            if (bnNew > (bnPowLimit >> 2)) {
+                return bnPowLimit.GetCompact();
+            }
+            bnNew <<= 2;
+        }
+        return bnNew.GetCompact();
+    }
+
+    return nBits;
 }
 
 // for DIFF_BTC only!

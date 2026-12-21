@@ -938,6 +938,7 @@ crypto_libbitcoin_crypto_arm_shani_la_SOURCES = crypto/sha256_arm_shani.cpp
 
 # consensus #
 libbitcoin_consensus_a_CPPFLAGS = $(AM_CPPFLAGS) $(BITCOIN_INCLUDES) $(BOOST_CPPFLAGS)
+libbitcoin_consensus_a_CFLAGS = $(AM_CFLAGS) $(PIE_FLAGS) -fno-strict-aliasing
 libbitcoin_consensus_a_CXXFLAGS = $(AM_CXXFLAGS) $(PIE_FLAGS)
 libbitcoin_consensus_a_SOURCES = \
   arith_uint256.cpp \
@@ -953,11 +954,40 @@ libbitcoin_consensus_a_SOURCES = \
   hash.cpp \
   hash.h \
   hash_x11.h \
-  hash_yespower.cpp \
-  hash_yespower.h \
-  crypto/yespower/sha256.c \
-  crypto/yespower/yespower-opt.c \
-  crypto/yespower/yespower.h \
+  hash_ghostrider.cpp \
+  hash_ghostrider.h \
+  crypto/ghostrider/sph_fugue.c \
+  crypto/ghostrider/sph_fugue.h \
+  crypto/ghostrider/sph_hamsi.c \
+  crypto/ghostrider/sph_hamsi.h \
+  crypto/ghostrider/sph_shabal.c \
+  crypto/ghostrider/sph_shabal.h \
+  crypto/ghostrider/sph_types.h \
+  crypto/ghostrider/sph_whirlpool.c \
+  crypto/ghostrider/sph_whirlpool.h \
+  cryptonote/aesb.c \
+  cryptonote/c_blake256.c \
+  cryptonote/c_blake256.h \
+  cryptonote/c_groestl.c \
+  cryptonote/c_groestl.h \
+  cryptonote/c_jh.c \
+  cryptonote/c_jh.h \
+  cryptonote/c_keccak.c \
+  cryptonote/c_keccak.h \
+  cryptonote/c_skein.c \
+  cryptonote/c_skein.h \
+  cryptonote/groestl_tables.h \
+  cryptonote/hash-ops.c \
+  cryptonote/hash-ops.h \
+  cryptonote/int-util.h \
+  cryptonote/oaes_config.h \
+  cryptonote/oaes_lib.c \
+  cryptonote/oaes_lib.h \
+  cryptonote/skein_port.h \
+  cryptonote/slow-hash.c \
+  cryptonote/slow-hash.h \
+  cryptonote/variant2_int_sqrt.h \
+  cryptonote/warnings.h \
   prevector.h \
   primitives/block.cpp \
   primitives/block.h \
@@ -1475,7 +1505,9 @@ LIBDASHBLS_DIST = dashbls
 EXTRA_DIST = \
   $(CTAES_DIST)   \
   $(IMMER_DIST)   \
-  $(LIBDASHBLS_DIST)
+  $(LIBDASHBLS_DIST) \
+  crypto/ghostrider/md_helper.c \
+  crypto/ghostrider/sph_hamsi_helper.c
 
 config/bitcoin-config.h: config/stamp-h1
 	@$(MAKE) -C $(top_builddir) $(subdir)/$(@)

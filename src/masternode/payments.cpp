@@ -61,66 +61,18 @@ CAmount PlatformShare(const CAmount reward)
 
 CAmount GetMasternodePayment(int nHeight, CAmount blockValue, const Consensus::Params& consensus_params, MnRewardEra era)
 {
-    CAmount ret = blockValue / 5; // 20% (blocks 1..1000)
-
-    const int nMNPIBlock = consensus_params.nMasternodePaymentsIncreaseBlock;
-    const int nMNPIPeriod = consensus_params.nMasternodePaymentsIncreasePeriod;
-    const int nReallocActivationHeight = consensus_params.BRRHeight;
-
-    if (nHeight > nMNPIBlock) {
-        ret = (blockValue * 2) / 5; // 40% (blocks 1001..10000)
-    }
-    if (nHeight > nMNPIBlock + nMNPIPeriod) {
-        ret = (blockValue * 3) / 5; // 60% (blocks 10001+)
+    // KotaX Core: Initial mining-only grace period (blocks 1..1000 on Mainnet -> 0% MN)
+    if (nHeight < consensus_params.nMasternodePaymentsStartBlock) {
+        return 0;
     }
 
-    if (nHeight < nReallocActivationHeight) {
-        return ret;
-    }
+    // Annual step-up (+10% per year): Year 1 = 20%, Year 2 = 30%, Year 3 = 40%,
+    // Year 4 = 50%, Year 5 = 60%, Year 6+ = 70%
+    const int interval = consensus_params.nSubsidyHalvingInterval;
+    const int yearEra = (interval > 0 && nHeight > 0) ? ((nHeight - 1) / interval) : 0;
+    const int mnPercent = std::min(70, 20 + yearEra * 10);
 
-    int nSuperblockCycle = consensus_params.nSuperblockCycle;
-    // Actual realocation starts in the cycle next to one activation happens in
-    int nReallocStart = nReallocActivationHeight - nReallocActivationHeight % nSuperblockCycle + nSuperblockCycle;
-
-    if (nHeight < nReallocStart) {
-        // Activated but we have to wait for the next cycle to start realocation, nothing to do
-        return ret;
-    }
-
-    if (era != MnRewardEra::Classic) {
-        // Once MNRewardReallocated activates, block reward is 80% of block subsidy (+ tx fees) since treasury is 20%
-        // Since the MN reward needs to be equal to 60% of the block subsidy (according to the proposal), MN reward is set to 75% of the block reward.
-        // Previous reallocation periods are dropped.
-        return blockValue * 3 / 4;
-    }
-
-    // Periods used to reallocate the masternode reward from 50% to 60%
-    static std::vector<int> vecPeriods{
-        513, // Period 1:  51.3%
-        526, // Period 2:  52.6%
-        533, // Period 3:  53.3%
-        540, // Period 4:  54%
-        546, // Period 5:  54.6%
-        552, // Period 6:  55.2%
-        557, // Period 7:  55.7%
-        562, // Period 8:  56.2%
-        567, // Period 9:  56.7%
-        572, // Period 10: 57.2%
-        577, // Period 11: 57.7%
-        582, // Period 12: 58.2%
-        585, // Period 13: 58.5%
-        588, // Period 14: 58.8%
-        591, // Period 15: 59.1%
-        594, // Period 16: 59.4%
-        597, // Period 17: 59.7%
-        599, // Period 18: 59.9%
-        600  // Period 19: 60%
-    };
-
-    int nReallocCycle = nSuperblockCycle * 3;
-    int nCurrentPeriod = std::min<int>((nHeight - nReallocStart) / nReallocCycle, vecPeriods.size() - 1);
-
-    return static_cast<CAmount>(blockValue * vecPeriods[nCurrentPeriod] / 1000);
+    return (blockValue * mnPercent) / 100;
 }
 
 [[nodiscard]] bool CMNPaymentsProcessor::GetBlockTxOuts(const CBlockIndex* pindexPrev, const CAmount blockSubsidy, const CAmount feeReward,
@@ -131,6 +83,9 @@ CAmount GetMasternodePayment(int nHeight, CAmount blockValue, const Consensus::P
     const int nBlockHeight = pindexPrev  == nullptr ? 0 : pindexPrev->nHeight + 1;
 
     CAmount masternodeReward = GetMasternodePayment(nBlockHeight, blockSubsidy + feeReward, m_consensus_params, era);
+    if (masternodeReward == 0) {
+        return true;
+    }
 
     // Credit Pool doesn't exist before V20. If any part of reward will re-allocated to credit pool before v20
     // activation these fund will be just permanently lost. Applicable for devnets, regtest, testnet

@@ -7,7 +7,7 @@
 
 #include <hash.h>
 #include <hash_x11.h>
-#include <hash_yespower.h>
+#include <hash_ghostrider.h>
 #include <streams.h>
 #include <tinyformat.h>
 
@@ -21,7 +21,7 @@ uint256 CBlockHeader::GetPoWHash() const
     std::vector<unsigned char> vch(80);
     CVectorWriter ss(SER_GETHASH, PROTOCOL_VERSION, vch, 0);
     ss << *this;
-    return HashYespower((const char *)vch.data(), vch.size());
+    return HashGhostRider((const char *)vch.data(), vch.size(), hashPrevBlock);
 }
 
 std::string CBlock::ToString() const

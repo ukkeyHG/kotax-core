@@ -159,10 +159,10 @@ class CMainParams : public CChainParams {
 public:
     CMainParams() {
         strNetworkID = CBaseChainParams::MAIN;
-        consensus.nSubsidyHalvingInterval = 350400; // ~2 years at 3 min/block
-        consensus.nMasternodePaymentsStartBlock = 1;
-        consensus.nMasternodePaymentsIncreaseBlock = 1000;
-        consensus.nMasternodePaymentsIncreasePeriod = 9000;
+        consensus.nSubsidyHalvingInterval = 175200; // ~1 year at 3 min/block
+        consensus.nMasternodePaymentsStartBlock = 1001; // blocks 1..1000: 100% miner (0% MN)
+        consensus.nMasternodePaymentsIncreaseBlock = 175200;
+        consensus.nMasternodePaymentsIncreasePeriod = 175200;
         consensus.nInstantSendConfirmationsRequired = 6;
         consensus.nInstantSendKeepLock = 24;
         consensus.nBudgetPaymentsStartBlock = std::numeric_limits<int>::max();
@@ -181,22 +181,22 @@ public:
         consensus.BIP66Height = 1;
         consensus.BIP147Height = 1;
         consensus.CSVHeight = 1;
-        consensus.DIP0001Height = 1;
-        consensus.DIP0003Height = 1;
-        consensus.DIP0003EnforcementHeight = 1;
+        consensus.DIP0001Height = 2;
+        consensus.DIP0003Height = 2;
+        consensus.DIP0003EnforcementHeight = 2;
         consensus.DIP0003EnforcementHash = uint256();
-        consensus.DIP0008Height = 1;
+        consensus.DIP0008Height = 2;
         consensus.BRRHeight = std::numeric_limits<int>::max();
-        consensus.DIP0020Height = 1;
-        consensus.DIP0024Height = 1;
-        consensus.DIP0024QuorumsHeight = 1;
-        consensus.V19Height = 1;
-        consensus.V20Height = 1;
-        consensus.MN_RRHeight = 1;
-        consensus.WithdrawalsHeight = 1;
+        consensus.DIP0020Height = 2;
+        consensus.DIP0024Height = 2;
+        consensus.DIP0024QuorumsHeight = 2;
+        consensus.V19Height = 2;
+        consensus.V20Height = 2;
+        consensus.MN_RRHeight = std::numeric_limits<int>::max();
+        consensus.WithdrawalsHeight = std::numeric_limits<int>::max();
         consensus.IPv4OptionalHeight = std::numeric_limits<int>::max();
         consensus.MinBIP9WarningHeight = 0;
-        consensus.powLimit = uint256S("000fffff00000000000000000000000000000000000000000000000000000000");
+        consensus.powLimit = uint256S("0000ffff00000000000000000000000000000000000000000000000000000000");
         consensus.nPowTargetTimespan = 24 * 60 * 60; // 1 day
         consensus.nPowTargetSpacing = 3 * 60; // KotaX Core: 3 minutes
         consensus.fPowAllowMinDifficultyBlocks = false;
@@ -243,9 +243,9 @@ public:
         m_assumed_blockchain_size = 62;
         m_assumed_chain_state_size = 1;
 
-        genesis = CreateGenesisBlock(1797740000, 1541, 0x1f0fffff, 1, 100 * COIN);
+        genesis = CreateGenesisBlock(1797740000, 18917, 0x1f00ffff, 1, 100 * COIN);
         consensus.hashGenesisBlock = genesis.GetHash();
-        assert(consensus.hashGenesisBlock == uint256S("0x826d8d6acf44026b275a350f398919e4fbe9e60fbcba6cfb4b80622638898352"));
+        assert(consensus.hashGenesisBlock == uint256S("0x850ab269f8057c18af5f0648e8cf22f9524d41d9cc3ff94175ac75dfc422fd71"));
         assert(genesis.hashMerkleRoot == uint256S("0x21b6954de2c5615606b7bcac62409525591a463f76df096d3df847f91bd22c4f"));
 
         // Note that of those which support the service bits prefix, most only support a subset of
@@ -301,7 +301,7 @@ public:
 
         checkpointData = {
             {
-                {0, uint256S("0x826d8d6acf44026b275a350f398919e4fbe9e60fbcba6cfb4b80622638898352")},
+                {0, uint256S("0x850ab269f8057c18af5f0648e8cf22f9524d41d9cc3ff94175ac75dfc422fd71")},
             }
         };
 
@@ -323,50 +323,50 @@ class CTestNetParams : public CChainParams {
 public:
     CTestNetParams() {
         strNetworkID = CBaseChainParams::TESTNET;
-        consensus.nSubsidyHalvingInterval = 210240;
-        consensus.nMasternodePaymentsStartBlock = 4010; // not true, but it's ok as long as it's less then nMasternodePaymentsIncreaseBlock
-        consensus.nMasternodePaymentsIncreaseBlock = 4030;
-        consensus.nMasternodePaymentsIncreasePeriod = 10;
+        consensus.nSubsidyHalvingInterval = 175200;
+        consensus.nMasternodePaymentsStartBlock = 1001;
+        consensus.nMasternodePaymentsIncreaseBlock = 175200;
+        consensus.nMasternodePaymentsIncreasePeriod = 175200;
         consensus.nInstantSendConfirmationsRequired = 2;
         consensus.nInstantSendKeepLock = 6;
-        consensus.nBudgetPaymentsStartBlock = 4100;
+        consensus.nBudgetPaymentsStartBlock = std::numeric_limits<int>::max();
         consensus.nBudgetPaymentsCycleBlocks = 50;
         consensus.nBudgetPaymentsWindowBlocks = 10;
-        consensus.nSuperblockStartBlock = 4200; // NOTE: Should satisfy nSuperblockStartBlock > nBudgetPeymentsStartBlock
+        consensus.nSuperblockStartBlock = std::numeric_limits<int>::max();
         consensus.nSuperblockStartHash = uint256(); // do not check this on testnet
         consensus.nSuperblockCycle = 24; // Superblocks can be issued hourly on testnet
         consensus.nSuperblockMaturityWindow = 8;
         consensus.nGovernanceMinQuorum = 1;
         consensus.nGovernanceFilterElements = 500;
         consensus.nMasternodeMinimumConfirmations = 1;
-        consensus.BIP34Height = 76;
-        consensus.BIP34Hash = uint256S("0x000008ebb1db2598e897d17275285767717c6acfeac4c73def49fbea1ddcbcb6");
-        consensus.BIP65Height = 2431; // 0000039cf01242c7f921dcb4806a5994bc003b48c1973ae0c89b67809c2bb2ab
-        consensus.BIP66Height = 2075; // 0000002acdd29a14583540cb72e1c5cc83783560e38fa7081495d474fe1671f7
-        consensus.BIP147Height = 4300; // 0000000040c1480d413c9203664253ab18da284130c329bf88fcfc84312bcbe0
-        consensus.CSVHeight = 8064; // 00000005eb94d027e34649373669191188858a22c70f4a6d29105e559124cec7
-        consensus.DIP0001Height = 5500; // 00000001d60a01d8f1f39011cc6b26e3a1c97a24238cab856c2da71a4dd801a9
-        consensus.DIP0003Height = 7000;
-        consensus.DIP0003EnforcementHeight = 7300;
-        consensus.DIP0003EnforcementHash = uint256S("00000055ebc0e974ba3a3fb785c5ad4365a39637d4df168169ee80d313612f8f");
-        consensus.DIP0008Height = 78800; // 000000000e9329d964d80e7dab2e704b43b6bd2b91fea1e9315d38932e55fb55
-        consensus.BRRHeight = 387500; // 0000001537dbfd09dea69f61c1f8b2afa27c8dc91c934e144797761c9f10367b
-        consensus.DIP0020Height = 414100; // 000000cf961868662fbfbb5d1af6f1caa1809f6a4e390efe5f8cd3031adea668
-        consensus.DIP0024Height = 769700; // 0000008d84e4efd890ae95c70a7a6126a70a80e5c19e4cb264a5b3469aeef172
-        consensus.DIP0024QuorumsHeight = 770730; // 0000003c43b3ae7fffe61278ca5537a0e256ebf4d709d45f0ab040271074d51e
-        consensus.V19Height = 850100; // 000004728b8ff2a16b9d4eebb0fd61eeffadc9c7fe4b0ec0b5a739869401ab5b
-        consensus.V20Height = 905100; // 0000020c5e0f86f385cbf8e90210de9a9fd63633f01433bf47a6b3227a2851fd
-        consensus.MN_RRHeight = 1066900; // 000000d05d445958a9a4ad6bdc0f4bfb25af124b2326060703373ff2d3b397e9
-        consensus.WithdrawalsHeight = 1148500; // 000000212a6fec2ee2af040c6d7a176360b154cbaa998888170cfd9ae7dd632d
+        consensus.BIP34Height = 1;
+        consensus.BIP34Hash = uint256();
+        consensus.BIP65Height = 1;
+        consensus.BIP66Height = 1;
+        consensus.BIP147Height = 1;
+        consensus.CSVHeight = 1;
+        consensus.DIP0001Height = 2;
+        consensus.DIP0003Height = 2;
+        consensus.DIP0003EnforcementHeight = 2;
+        consensus.DIP0003EnforcementHash = uint256();
+        consensus.DIP0008Height = 2;
+        consensus.BRRHeight = std::numeric_limits<int>::max();
+        consensus.DIP0020Height = 2;
+        consensus.DIP0024Height = 2;
+        consensus.DIP0024QuorumsHeight = 2;
+        consensus.V19Height = 2;
+        consensus.V20Height = 2;
+        consensus.MN_RRHeight = std::numeric_limits<int>::max();
+        consensus.WithdrawalsHeight = std::numeric_limits<int>::max();
         consensus.IPv4OptionalHeight = 0; // Version 3 ProTxs without IPv4 primary addresses are already mined
         consensus.MinBIP9WarningHeight = 1148500 + 2016;  // withdrawals activation height + miner confirmation window
-        consensus.powLimit = uint256S("00000fffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"); // ~uint256(0) >> 20
+        consensus.powLimit = uint256S("000fffff00000000000000000000000000000000000000000000000000000000");
         consensus.nPowTargetTimespan = 24 * 60 * 60; // 1 day
         consensus.nPowTargetSpacing = 3 * 60; // KotaX Core: 3 minutes
         consensus.fPowAllowMinDifficultyBlocks = true;
         consensus.fPowNoRetargeting = false;
-        consensus.nPowKGWHeight = 4002; // nPowKGWHeight >= nPowDGWHeight means "no KGW"
-        consensus.nPowDGWHeight = 4002; // TODO: make sure to drop all spork6 related code on next testnet reset
+        consensus.nPowKGWHeight = 1;
+        consensus.nPowDGWHeight = 1;
         consensus.nRuleChangeActivationThreshold = 1512; // 75% for testchains
         consensus.nMinerConfirmationWindow = 2016; // nPowTargetTimespan / nPowTargetSpacing
         consensus.vDeployments[Consensus::DEPLOYMENT_TESTDUMMY].bit = 28;
@@ -407,9 +407,9 @@ public:
         m_assumed_blockchain_size = 10;
         m_assumed_chain_state_size = 1;
 
-        genesis = CreateGenesisBlock(1797740001, 345, 0x1f0fffff, 1, 100 * COIN);
+        genesis = CreateGenesisBlock(1797740001, 354, 0x1f0fffff, 1, 100 * COIN);
         consensus.hashGenesisBlock = genesis.GetHash();
-        assert(consensus.hashGenesisBlock == uint256S("0x19ab1ec8f08b3a944d142d78348b40d47fb615ca97d2268e0a3b53272349b528"));
+        assert(consensus.hashGenesisBlock == uint256S("0xaf9e7370420db441d43f034e6485bc6657b85fc89558dfc0c8114d3410f7ba24"));
         assert(genesis.hashMerkleRoot == uint256S("0x21b6954de2c5615606b7bcac62409525591a463f76df096d3df847f91bd22c4f"));
 
         vFixedSeeds.clear();
@@ -461,7 +461,7 @@ public:
 
         checkpointData = {
             {
-                {0, uint256S("0x19ab1ec8f08b3a944d142d78348b40d47fb615ca97d2268e0a3b53272349b528")},
+                {0, uint256S("0xaf9e7370420db441d43f034e6485bc6657b85fc89558dfc0c8114d3410f7ba24")},
             }
         };
 
@@ -567,9 +567,9 @@ public:
         m_assumed_chain_state_size = 0;
 
         UpdateDevnetSubsidyAndDiffParametersFromArgs(args);
-        genesis = CreateGenesisBlock(1797740002, 1, 0x207fffff, 1, 100 * COIN);
+        genesis = CreateGenesisBlock(1797740002, 4, 0x207fffff, 1, 100 * COIN);
         consensus.hashGenesisBlock = genesis.GetHash();
-        assert(consensus.hashGenesisBlock == uint256S("0x10bd67e99f6b37be291bc745dac4a0fffebbeb4310b8b6f93ba7a15df7c86e38"));
+        assert(consensus.hashGenesisBlock == uint256S("0x4ad67f4fba2f00e0da93b30df69a76f1972c38674bea47957233d9c31ca1839d"));
         assert(genesis.hashMerkleRoot == uint256S("0x21b6954de2c5615606b7bcac62409525591a463f76df096d3df847f91bd22c4f"));
 
         devnetGenesis = FindDevNetGenesisBlock(genesis, 50 * COIN);
@@ -634,7 +634,7 @@ public:
 
         checkpointData = (CCheckpointData) {
             {
-                { 0, uint256S("0x10bd67e99f6b37be291bc745dac4a0fffebbeb4310b8b6f93ba7a15df7c86e38")},
+                { 0, uint256S("0x4ad67f4fba2f00e0da93b30df69a76f1972c38674bea47957233d9c31ca1839d")},
                 { 1, devnetGenesis.GetHash() },
             }
         };
@@ -816,9 +816,9 @@ public:
         UpdateDIP3ParametersFromArgs(args);
         UpdateBudgetParametersFromArgs(args);
 
-        genesis = CreateGenesisBlock(1797740002, 1, 0x207fffff, 1, 100 * COIN);
+        genesis = CreateGenesisBlock(1797740002, 4, 0x207fffff, 1, 100 * COIN);
         consensus.hashGenesisBlock = genesis.GetHash();
-        assert(consensus.hashGenesisBlock == uint256S("0x10bd67e99f6b37be291bc745dac4a0fffebbeb4310b8b6f93ba7a15df7c86e38"));
+        assert(consensus.hashGenesisBlock == uint256S("0x4ad67f4fba2f00e0da93b30df69a76f1972c38674bea47957233d9c31ca1839d"));
         assert(genesis.hashMerkleRoot == uint256S("0x21b6954de2c5615606b7bcac62409525591a463f76df096d3df847f91bd22c4f"));
 
         vFixedSeeds.clear(); //!< Regtest mode doesn't have any fixed seeds.

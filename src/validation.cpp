@@ -1836,13 +1836,13 @@ NOTE:   unlike bitcoin we are using PREVIOUS block height here,
 */
 static std::pair<CAmount, CAmount> GetBlockSubsidyHelper(int nPrevBits, int nPrevHeight, const Consensus::Params& consensusParams, bool fV20Active)
 {
-    int halvings = nPrevHeight / consensusParams.nSubsidyHalvingInterval;
-    if (halvings >= 64) {
-        return {0, 0};
-    }
-
+    int eras = nPrevHeight / consensusParams.nSubsidyHalvingInterval;
     CAmount nSubsidy = 100 * COIN;
-    nSubsidy >>= halvings;
+
+    // KotaX Core: -25% reduction every 1 year (175,200 blocks at 3 min/block)
+    for (int i = 0; i < eras && nSubsidy > 0; ++i) {
+        nSubsidy = (nSubsidy * 3) / 4;
+    }
 
     if (nPrevHeight < consensusParams.nHighSubsidyBlocks && Params().NetworkIDString() == CBaseChainParams::DEVNET) {
         nSubsidy *= consensusParams.nHighSubsidyFactor;
@@ -4458,20 +4458,8 @@ static bool ContextualCheckBlockHeader(const CBlockHeader& block, BlockValidatio
     const int nHeight = pindexPrev->nHeight + 1;
 
     // Check proof of work
-    if (chainman.GetParams().NetworkIDString() == CBaseChainParams::MAIN && nHeight <= 68589){
-        // architecture issues with DGW v1 and v2)
-        unsigned int nBitsNext = GetNextWorkRequired(pindexPrev, &block, chainman.GetConsensus());
-        double n1 = ConvertBitsToDouble(block.nBits);
-        double n2 = ConvertBitsToDouble(nBitsNext);
-
-        if (abs(n1-n2) > n1*0.5) {
-            LogPrintf("ERROR: %s : incorrect proof of work (DGW pre-fork) - %f %f %f at %d\n", __func__, abs(n1-n2), n1, n2, nHeight);
-            return state.Invalid(BlockValidationResult::BLOCK_INVALID_HEADER, "bad-diffbits");
-        }
-    } else {
-        if (block.nBits != GetNextWorkRequired(pindexPrev, &block, chainman.GetConsensus())) {
-            return state.Invalid(BlockValidationResult::BLOCK_INVALID_HEADER, "bad-diffbits", strprintf("incorrect proof of work at %d", nHeight));
-        }
+    if (block.nBits != GetNextWorkRequired(pindexPrev, &block, chainman.GetConsensus())) {
+        return state.Invalid(BlockValidationResult::BLOCK_INVALID_HEADER, "bad-diffbits", strprintf("incorrect proof of work at %d", nHeight));
     }
 
     // Check against checkpoints
