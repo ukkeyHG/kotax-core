@@ -115,37 +115,37 @@ static std::set<QWidget*> setRectsDisabled;
 #endif
 
 static const std::map<ThemedColor, QColor> themedColors = {
-    { ThemedColor::DEFAULT, QColor(85, 85, 85) },
-    { ThemedColor::UNCONFIRMED, QColor(128, 128, 128) },
-    { ThemedColor::BLUE, QColor(0, 141, 228) },
+    { ThemedColor::DEFAULT, QColor(27, 35, 51) },
+    { ThemedColor::UNCONFIRMED, QColor(91, 101, 120) },
+    { ThemedColor::BLUE, QColor(24, 43, 84) },
     { ThemedColor::ORANGE, QColor(199, 147, 4) },
     { ThemedColor::RED, QColor(168, 72, 50) },
     { ThemedColor::GREEN, QColor(94, 140, 65) },
-    { ThemedColor::BAREADDRESS, QColor(140, 140, 140) },
+    { ThemedColor::BAREADDRESS, QColor(95, 106, 128) },
     { ThemedColor::TX_STATUS_OPENUNTILDATE, QColor(64, 64, 255) },
-    { ThemedColor::BACKGROUND_WIDGET, QColor(234, 234, 236) },
-    { ThemedColor::BORDER_WIDGET, QColor(220, 220, 220) },
-    { ThemedColor::BACKGROUND_NETSTATS, QColor(210, 210, 210, 230) },
-    { ThemedColor::BORDER_NETSTATS, QColor(180, 180, 180) },
-    { ThemedColor::QR_PIXEL, QColor(85, 85, 85) },
-    { ThemedColor::ICON_ALTERNATIVE_COLOR, QColor(167, 167, 167) },
+    { ThemedColor::BACKGROUND_WIDGET, QColor(220, 224, 234) },
+    { ThemedColor::BORDER_WIDGET, QColor(191, 199, 217) },
+    { ThemedColor::BACKGROUND_NETSTATS, QColor(210, 216, 228, 235) },
+    { ThemedColor::BORDER_NETSTATS, QColor(172, 182, 202) },
+    { ThemedColor::QR_PIXEL, QColor(27, 35, 51) },
+    { ThemedColor::ICON_ALTERNATIVE_COLOR, QColor(138, 149, 170) },
 };
 
 static const std::map<ThemedColor, QColor> themedDarkColors = {
-    { ThemedColor::DEFAULT, QColor(199, 199, 199) },
-    { ThemedColor::UNCONFIRMED, QColor(170, 170, 170) },
-    { ThemedColor::BLUE, QColor(0, 89, 154) },
+    { ThemedColor::DEFAULT, QColor(226, 232, 242) },
+    { ThemedColor::UNCONFIRMED, QColor(145, 158, 184) },
+    { ThemedColor::BLUE, QColor(115, 154, 235) },
     { ThemedColor::ORANGE, QColor(199, 147, 4) },
     { ThemedColor::RED, QColor(168, 72, 50) },
     { ThemedColor::GREEN, QColor(94, 140, 65) },
-    { ThemedColor::BAREADDRESS, QColor(140, 140, 140) },
+    { ThemedColor::BAREADDRESS, QColor(135, 148, 173) },
     { ThemedColor::TX_STATUS_OPENUNTILDATE, QColor(64, 64, 255) },
-    { ThemedColor::BACKGROUND_WIDGET, QColor(45, 45, 46) },
-    { ThemedColor::BORDER_WIDGET, QColor(74, 74, 75) },
-    { ThemedColor::BACKGROUND_NETSTATS, QColor(45, 45, 46, 230) },
-    { ThemedColor::BORDER_NETSTATS, QColor(74, 74, 75) },
-    { ThemedColor::QR_PIXEL, QColor(199, 199, 199) },
-    { ThemedColor::ICON_ALTERNATIVE_COLOR, QColor(74, 74, 75) },
+    { ThemedColor::BACKGROUND_WIDGET, QColor(23, 28, 43) },
+    { ThemedColor::BORDER_WIDGET, QColor(46, 58, 87) },
+    { ThemedColor::BACKGROUND_NETSTATS, QColor(23, 28, 43, 235) },
+    { ThemedColor::BORDER_NETSTATS, QColor(46, 58, 87) },
+    { ThemedColor::QR_PIXEL, QColor(226, 232, 242) },
+    { ThemedColor::ICON_ALTERNATIVE_COLOR, QColor(78, 94, 130) },
 };
 
 static const std::map<ThemedStyle, QString> themedStyles = {
@@ -153,9 +153,9 @@ static const std::map<ThemedStyle, QString> themedStyles = {
     { ThemedStyle::TS_ERROR, "color:#a84832;" },
     { ThemedStyle::TS_WARNING, "color:#999900;" },
     { ThemedStyle::TS_SUCCESS, "color:#5e8c41;" },
-    { ThemedStyle::TS_COMMAND, "color:#008de4;" },
-    { ThemedStyle::TS_PRIMARY, "color:#333;" },
-    { ThemedStyle::TS_SECONDARY, "color:#444;" },
+    { ThemedStyle::TS_COMMAND, "color:#182b54;" },
+    { ThemedStyle::TS_PRIMARY, "color:#1b2333;" },
+    { ThemedStyle::TS_SECONDARY, "color:#475266;" },
 };
 
 static const std::map<ThemedStyle, QString> themedDarkStyles = {
@@ -163,9 +163,9 @@ static const std::map<ThemedStyle, QString> themedDarkStyles = {
     { ThemedStyle::TS_ERROR, "color:#a84832;" },
     { ThemedStyle::TS_WARNING, "color:#999900;" },
     { ThemedStyle::TS_SUCCESS, "color:#5e8c41;" },
-    { ThemedStyle::TS_COMMAND, "color:#00599a;" },
-    { ThemedStyle::TS_PRIMARY, "color:#c7c7c7;" },
-    { ThemedStyle::TS_SECONDARY, "color:#aaa;" },
+    { ThemedStyle::TS_COMMAND, "color:#739aeb;" },
+    { ThemedStyle::TS_PRIMARY, "color:#e2e8f2;" },
+    { ThemedStyle::TS_SECONDARY, "color:#9aa7bf;" },
 };
 
 std::string defaultUIPlatform()

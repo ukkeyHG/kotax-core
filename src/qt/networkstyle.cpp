@@ -67,12 +67,13 @@ NetworkStyle::NetworkStyle(const QString &_appName, const int iconColorHueShift,
                            const char *_macIconPath, const char *_titleAddText):
     appName(_appName),
     titleAddText(qApp->translate("SplashScreen", _titleAddText)),
-    badgeColor(QColor(0, 141, 228)) // default badge color is the original Dash's blue, regardless of the current theme
+    badgeColor(QColor(24, 43, 84)) // default badge color is KotaX deep navy, regardless of the current theme
 {
     // Allow for separate UI settings for testnets
     QApplication::setApplicationName(appName);
     // load pixmap
     QPixmap appIconPixmap(":/icons/dash");
+    QPixmap splashPixmap(":/images/splash");
 
     if(iconColorHueShift != 0 && iconColorSaturationReduction != 0)
     {
@@ -81,13 +82,18 @@ NetworkStyle::NetworkStyle(const QString &_appName, const int iconColorHueShift,
         rotateColors(appIconImg, iconColorHueShift, iconColorSaturationReduction);
         //convert back to QPixmap
         appIconPixmap.convertFromImage(appIconImg);
+
+        QImage splashImg = splashPixmap.toImage();
+        rotateColors(splashImg, iconColorHueShift, iconColorSaturationReduction);
+        splashPixmap.convertFromImage(splashImg);
+
         // tweak badge color
         rotateColor(badgeColor, iconColorHueShift, iconColorSaturationReduction);
     }
 
     appIcon             = QIcon(appIconPixmap);
     trayAndWindowIcon   = QIcon(appIconPixmap.scaled(QSize(256,256)));
-    splashImage         = QPixmap(":/images/splash");
+    splashImage         = splashPixmap;
 
 #ifdef Q_OS_MACOS
     if (_macIconPath) {

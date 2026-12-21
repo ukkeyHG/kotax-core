@@ -1,3 +1,5 @@
+IDI_ICON1 ICON DISCARDABLE "qt/res/icons/dash.ico"
+
 #include <windows.h>             // needed for VERSIONINFO
 #include "clientversion.h"       // holds the needed client version information
 
@@ -16,14 +18,14 @@ BEGIN
     BEGIN
         BLOCK "040904E4" // U.S. English - multilingual (hex)
         BEGIN
-            VALUE "CompanyName",        "Dash Core"
-            VALUE "FileDescription",    "dash-util (CLI Dash utility)"
+            VALUE "CompanyName",        "KotaX Core"
+            VALUE "FileDescription",    "kotax-util (CLI KotaX utility)"
             VALUE "FileVersion",        VER_FILEVERSION_STR
-            VALUE "InternalName",       "dash-util"
+            VALUE "InternalName",       "kotax-util"
             VALUE "LegalCopyright",     COPYRIGHT_STR
             VALUE "LegalTrademarks1",   "Distributed under the MIT software license, see the accompanying file COPYING or http://www.opensource.org/licenses/mit-license.php."
-            VALUE "OriginalFilename",   "dash-util.exe"
-            VALUE "ProductName",        "dash-util"
+            VALUE "OriginalFilename",   "kotax-util.exe"
+            VALUE "ProductName",        "kotax-util"
             VALUE "ProductVersion",     VER_PRODUCTVERSION_STR
         END
     END
