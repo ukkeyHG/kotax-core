@@ -77,7 +77,7 @@ static CBlock CreateDevNetGenesisBlock(const uint256 &prevBlockHash, const std::
  */
 static CBlock CreateGenesisBlock(uint32_t nTime, uint32_t nNonce, uint32_t nBits, int32_t nVersion, const CAmount& genesisReward)
 {
-    const char* pszTimestamp = "KotaX Core Launch 2026-12-25 - Merry Christmas!";
+    const char* pszTimestamp = "KotaX Core 2026-12-27 - CPU Mining for Everyone (GhostRider PoW)";
     const CScript genesisOutputScript = CScript() << ParseHex("040184710fa689ad5023690c80f3a49c8f13f8d45b8c857fbcbc8bc4a8e4d3eb4b10f4d4604fa08dce601aaf0f470216fe1b51850b4acf21b179c45070ac7b03a9") << OP_CHECKSIG;
     return CreateGenesisBlock(pszTimestamp, genesisOutputScript, nTime, nNonce, nBits, nVersion, genesisReward);
 }
@@ -243,10 +243,10 @@ public:
         m_assumed_blockchain_size = 62;
         m_assumed_chain_state_size = 1;
 
-        genesis = CreateGenesisBlock(1797740000, 18917, 0x1f00ffff, 1, 100 * COIN);
+        genesis = CreateGenesisBlock(1798359492, 66362, 0x1f00ffff, 1, 100 * COIN);
         consensus.hashGenesisBlock = genesis.GetHash();
-        assert(consensus.hashGenesisBlock == uint256S("0x850ab269f8057c18af5f0648e8cf22f9524d41d9cc3ff94175ac75dfc422fd71"));
-        assert(genesis.hashMerkleRoot == uint256S("0x21b6954de2c5615606b7bcac62409525591a463f76df096d3df847f91bd22c4f"));
+        assert(consensus.hashGenesisBlock == uint256S("0x5a5992d1756be30935edf4c1b0249fdc189367e2f16a29ce4c3e8a0613e895a9"));
+        assert(genesis.hashMerkleRoot == uint256S("0x78a2644d2b253354c41204e98377b5ff3c10caa7bf430fbb31033869488f76bb"));
 
         // Note that of those which support the service bits prefix, most only support a subset of
         // possible options.
@@ -254,6 +254,8 @@ public:
         // service bits we want, but we should get them updated to support all service bits wanted by any
         // release ASAP to avoid it where possible.
         vSeeds.clear();
+        vSeeds.emplace_back("dnsseed.ukkey3.space");
+        vSeeds.emplace_back("pool.ukkey3.space");
 
         // KotaX addresses start with 'K'
         base58Prefixes[PUBKEY_ADDRESS] = std::vector<unsigned char>(1,45);
@@ -407,10 +409,10 @@ public:
         m_assumed_blockchain_size = 10;
         m_assumed_chain_state_size = 1;
 
-        genesis = CreateGenesisBlock(1797740001, 354, 0x1f0fffff, 1, 100 * COIN);
+        genesis = CreateGenesisBlock(1798359493, 10065, 0x1f0fffff, 1, 100 * COIN);
         consensus.hashGenesisBlock = genesis.GetHash();
-        assert(consensus.hashGenesisBlock == uint256S("0xaf9e7370420db441d43f034e6485bc6657b85fc89558dfc0c8114d3410f7ba24"));
-        assert(genesis.hashMerkleRoot == uint256S("0x21b6954de2c5615606b7bcac62409525591a463f76df096d3df847f91bd22c4f"));
+        assert(consensus.hashGenesisBlock == uint256S("0x2e98bb46e56d33f70606ab7babb55740f9d664f80fa36870c60826272fcc1b4d"));
+        assert(genesis.hashMerkleRoot == uint256S("0x78a2644d2b253354c41204e98377b5ff3c10caa7bf430fbb31033869488f76bb"));
 
         vFixedSeeds.clear();
         vSeeds.clear();
@@ -567,10 +569,10 @@ public:
         m_assumed_chain_state_size = 0;
 
         UpdateDevnetSubsidyAndDiffParametersFromArgs(args);
-        genesis = CreateGenesisBlock(1797740002, 4, 0x207fffff, 1, 100 * COIN);
+        genesis = CreateGenesisBlock(1798359494, 0, 0x207fffff, 1, 100 * COIN);
         consensus.hashGenesisBlock = genesis.GetHash();
-        assert(consensus.hashGenesisBlock == uint256S("0x4ad67f4fba2f00e0da93b30df69a76f1972c38674bea47957233d9c31ca1839d"));
-        assert(genesis.hashMerkleRoot == uint256S("0x21b6954de2c5615606b7bcac62409525591a463f76df096d3df847f91bd22c4f"));
+        assert(consensus.hashGenesisBlock == uint256S("0xfea0ef9f2f3b5d4ec18d2e87c3f7a68e6829190f661eaa69b9ecf36a267de796"));
+        assert(genesis.hashMerkleRoot == uint256S("0x78a2644d2b253354c41204e98377b5ff3c10caa7bf430fbb31033869488f76bb"));
 
         devnetGenesis = FindDevNetGenesisBlock(genesis, 50 * COIN);
         consensus.hashDevnetGenesisBlock = devnetGenesis.GetHash();
@@ -816,10 +818,10 @@ public:
         UpdateDIP3ParametersFromArgs(args);
         UpdateBudgetParametersFromArgs(args);
 
-        genesis = CreateGenesisBlock(1797740002, 4, 0x207fffff, 1, 100 * COIN);
+        genesis = CreateGenesisBlock(1798359494, 0, 0x207fffff, 1, 100 * COIN);
         consensus.hashGenesisBlock = genesis.GetHash();
-        assert(consensus.hashGenesisBlock == uint256S("0x4ad67f4fba2f00e0da93b30df69a76f1972c38674bea47957233d9c31ca1839d"));
-        assert(genesis.hashMerkleRoot == uint256S("0x21b6954de2c5615606b7bcac62409525591a463f76df096d3df847f91bd22c4f"));
+        assert(consensus.hashGenesisBlock == uint256S("0xfea0ef9f2f3b5d4ec18d2e87c3f7a68e6829190f661eaa69b9ecf36a267de796"));
+        assert(genesis.hashMerkleRoot == uint256S("0x78a2644d2b253354c41204e98377b5ff3c10caa7bf430fbb31033869488f76bb"));
 
         vFixedSeeds.clear(); //!< Regtest mode doesn't have any fixed seeds.
         vSeeds.clear();
